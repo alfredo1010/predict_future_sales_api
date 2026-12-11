@@ -1,0 +1,222 @@
+{
+  "modelo": "models/pipeline_completo.pkl",
+  "estimador": "LGBMRegressor",
+  "orden_columnas": [
+    "date_block_num",
+    "shop_id",
+    "item_id",
+    "item_category_id",
+    "par_lag_1",
+    "par_lag_2",
+    "par_lag_3",
+    "par_lag_12",
+    "item_lag_1",
+    "tienda_lag_1",
+    "tienda_lag_12",
+    "categoria_lag_1",
+    "categoria_lag_12",
+    "precio_previo",
+    "meses_desde_primera_venta"
+  ],
+  "rango_prediccion_esperado": [
+    0,
+    20
+  ],
+  "mes_test": 34,
+  "versiones": {
+    "python": "3.12",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "notas": [
+    "El API debe ordenar las columnas según orden_columnas antes de predecir (el pipeline asigna nombres por posición en el paso Mapper).",
+    "Columnas extra se ignoran; date_block_num es opcional (el modelo no lo usa).",
+    "Cualquier columna puede venir en null: el pipeline imputa.",
+    "Rangos calculados sobre los meses 0-33 de la cuadrícula del proyecto 2."
+  ],
+  "columnas": [
+    {
+      "nombre": "date_block_num",
+      "descripcion": "Mes a predecir (0 = ene-2013, 33 = oct-2015, 34 = nov-2015). El modelo no lo usa",
+      "tipo": "entero",
+      "obligatoria": false,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 33.0,
+      "mediana": 14.0,
+      "percentil_99": 33.0,
+      "pct_nulos_entrenamiento": 0.0
+    },
+    {
+      "nombre": "shop_id",
+      "descripcion": "ID de la tienda",
+      "tipo": "entero",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 2.0,
+      "max_observado": 59.0,
+      "mediana": 30.0,
+      "percentil_99": 59.0,
+      "pct_nulos_entrenamiento": 0.0
+    },
+    {
+      "nombre": "item_id",
+      "descripcion": "ID del producto",
+      "tipo": "entero",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 22169.0,
+      "mediana": 11391.0,
+      "percentil_99": 21927.0,
+      "pct_nulos_entrenamiento": 0.0
+    },
+    {
+      "nombre": "item_category_id",
+      "descripcion": "ID de la categoría del producto (debe ser la del producto)",
+      "tipo": "entero",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 83.0,
+      "mediana": 40.0,
+      "percentil_99": 77.0,
+      "pct_nulos_entrenamiento": 0.0
+    },
+    {
+      "nombre": "par_lag_1",
+      "descripcion": "Unidades del par tienda-producto 1 mes antes, recortadas a [0, 20]",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 20.0,
+      "mediana": 0.0,
+      "percentil_99": 6.0,
+      "pct_nulos_entrenamiento": 22.4699
+    },
+    {
+      "nombre": "par_lag_2",
+      "descripcion": "Unidades del par tienda-producto 2 meses antes, recortadas a [0, 20]",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 20.0,
+      "mediana": 0.0,
+      "percentil_99": 6.0,
+      "pct_nulos_entrenamiento": 28.1623
+    },
+    {
+      "nombre": "par_lag_3",
+      "descripcion": "Unidades del par tienda-producto 3 meses antes, recortadas a [0, 20]",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 20.0,
+      "mediana": 0.0,
+      "percentil_99": 6.0,
+      "pct_nulos_entrenamiento": 33.6862
+    },
+    {
+      "nombre": "par_lag_12",
+      "descripcion": "Unidades del par tienda-producto 12 meses antes, recortadas a [0, 20]",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 20.0,
+      "mediana": 0.0,
+      "percentil_99": 8.0,
+      "pct_nulos_entrenamiento": 72.1624
+    },
+    {
+      "nombre": "item_lag_1",
+      "descripcion": "Promedio de unidades del producto por tienda 1 mes antes",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0,
+      "max_observado": 19.5556,
+      "mediana": 0.1277,
+      "percentil_99": 4.2609,
+      "pct_nulos_entrenamiento": 21.6313
+    },
+    {
+      "nombre": "tienda_lag_1",
+      "descripcion": "Promedio de unidades por producto en la tienda 1 mes antes",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0003,
+      "max_observado": 1.7992,
+      "mediana": 0.2354,
+      "percentil_99": 1.1178,
+      "pct_nulos_entrenamiento": 4.3997
+    },
+    {
+      "nombre": "tienda_lag_12",
+      "descripcion": "Promedio de unidades por producto en la tienda 12 meses antes",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0003,
+      "max_observado": 1.5273,
+      "mediana": 0.2428,
+      "percentil_99": 1.1178,
+      "pct_nulos_entrenamiento": 45.862
+    },
+    {
+      "nombre": "categoria_lag_1",
+      "descripcion": "Promedio de unidades por par en la categoría 1 mes antes",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0133,
+      "max_observado": 19.24,
+      "mediana": 0.2198,
+      "percentil_99": 1.4067,
+      "pct_nulos_entrenamiento": 3.527
+    },
+    {
+      "nombre": "categoria_lag_12",
+      "descripcion": "Promedio de unidades por par en la categoría 12 meses antes",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.0192,
+      "max_observado": 19.1837,
+      "mediana": 0.2198,
+      "percentil_99": 1.9235,
+      "pct_nulos_entrenamiento": 42.6909
+    },
+    {
+      "nombre": "precio_previo",
+      "descripcion": "Precio promedio del producto en su último mes con ventas anterior al mes a predecir",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 0.1,
+      "max_observado": 36990.0,
+      "mediana": 299.0,
+      "percentil_99": 5103.1914,
+      "pct_nulos_entrenamiento": 9.1946
+    },
+    {
+      "nombre": "meses_desde_primera_venta",
+      "descripcion": "Meses desde la primera venta del producto (solo meses anteriores)",
+      "tipo": "decimal",
+      "obligatoria": true,
+      "acepta_null": true,
+      "min_observado": 1.0,
+      "max_observado": 33.0,
+      "mediana": 9.0,
+      "percentil_99": 31.0,
+      "pct_nulos_entrenamiento": 9.1946
+    }
+  ]
+}
