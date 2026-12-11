@@ -1,0 +1,21 @@
+[project]
+name = "predict_future_sales_api"
+version = "1.0.0"
+description = "API de predicción de ventas mensuales (Predict Future Sales)"
+requires-python = "~=3.12"
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "D", "UP", "B"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

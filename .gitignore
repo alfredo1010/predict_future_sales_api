@@ -1,0 +1,20 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Logs (se conserva la carpeta)
+logs/*
+!logs/.gitkeep
+
+# Configuración local
+.env
+.DS_Store
+.vscode/
+.claude/settings.local.json

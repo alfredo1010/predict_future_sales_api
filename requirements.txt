@@ -1,0 +1,12 @@
+# API de predicción — dependencias con versión fija.
+# Las librerías del modelo deben coincidir con las del entrenamiento
+# (repositorio de investigación, DEC-020).
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+scikit-learn==1.9.1
+lightgbm==4.7.0
+pandas==3.1.1
+numpy==2.5.4
+scipy==1.18.1
+joblib==1.6.0
